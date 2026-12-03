@@ -9,28 +9,56 @@
       "id": "fabbox-context"
     },
     {
-      "repo": "lvright/fabbox-plugin-cad-convert",
-      "id": "fabbox-cad-convert"
+      "repo": "lvright/fabbox-plugin-trajectory",
+      "id": "fabbox-trajectory"
+    },
+    {
+      "repo": "lvright/fabbox-plugin-team",
+      "id": "fabbox-team"
     },
     {
       "repo": "lvright/fabbox-plugin-cadquery",
       "id": "fabbox-cadquery"
     },
     {
-      "repo": "lvright/fabbox-plugin-cnc-sim",
-      "id": "fabbox-cnc-sim"
-    },
-    {
-      "repo": "lvright/fabbox-plugin-hardware-mold",
-      "id": "fabbox-hardware-mold"
+      "repo": "lvright/fabbox-plugin-cad-convert",
+      "id": "fabbox-cad-convert"
     },
     {
       "repo": "lvright/fabbox-plugin-image-cad",
       "id": "fabbox-image-cad"
     },
     {
+      "repo": "lvright/fabbox-plugin-cnc-sim",
+      "id": "fabbox-cnc-sim"
+    },
+    {
       "repo": "lvright/fabbox-plugin-injection-mold",
       "id": "fabbox-injection-mold"
+    },
+    {
+      "repo": "lvright/fabbox-plugin-hardware-mold",
+      "id": "fabbox-hardware-mold"
+    },
+    {
+      "repo": "lvright/fabbox-plugin-office",
+      "id": "fabbox-office"
+    },
+    {
+      "repo": "lvright/fabbox-plugin-plc",
+      "id": "fabbox-plc"
+    },
+    {
+      "repo": "lvright/fabbox-plugin-pcb",
+      "id": "fabbox-pcb"
+    },
+    {
+      "repo": "lvright/fabbox-plugin-knowledge-base",
+      "id": "fabbox-knowledge-base"
+    },
+    {
+      "repo": "lvright/fabbox-plugin-voice-input",
+      "id": "fabbox-voice-input"
     }
   ]
 }
