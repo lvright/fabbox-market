@@ -1,0 +1,5 @@
+{
+  "plugins": [
+    { "repo": "lvright/fabbox-plugin-example", "id": "fabbox-example" }
+  ]
+}
