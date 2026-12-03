@@ -1,5 +1,36 @@
 {
   "plugins": [
-    { "repo": "lvright/fabbox-plugin-sticky-notes", "id": "fabbox-sticky-notes" }
+    {
+      "repo": "lvright/fabbox-plugin-sticky-notes",
+      "id": "fabbox-sticky-notes"
+    },
+    {
+      "repo": "lvright/fabbox-plugin-context",
+      "id": "fabbox-context"
+    },
+    {
+      "repo": "lvright/fabbox-plugin-cad-convert",
+      "id": "fabbox-cad-convert"
+    },
+    {
+      "repo": "lvright/fabbox-plugin-cadquery",
+      "id": "fabbox-cadquery"
+    },
+    {
+      "repo": "lvright/fabbox-plugin-cnc-sim",
+      "id": "fabbox-cnc-sim"
+    },
+    {
+      "repo": "lvright/fabbox-plugin-hardware-mold",
+      "id": "fabbox-hardware-mold"
+    },
+    {
+      "repo": "lvright/fabbox-plugin-image-cad",
+      "id": "fabbox-image-cad"
+    },
+    {
+      "repo": "lvright/fabbox-plugin-injection-mold",
+      "id": "fabbox-injection-mold"
+    }
   ]
 }
