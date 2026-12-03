@@ -34,6 +34,7 @@ jobs:
         run: |
           tar -czf "/tmp/plugin-${VERSION}.tgz" \
             --exclude=./node_modules --exclude=./.git --exclude=./.github \
+            --exclude=./benchmark --exclude=__pycache__ --exclude='*.pyc' \
             -C . .
           cp "/tmp/plugin-${VERSION}.tgz" .
           sha256sum "plugin-${VERSION}.tgz" > "plugin-${VERSION}.tgz.sha256"
