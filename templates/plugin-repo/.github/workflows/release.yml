@@ -32,9 +32,10 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.value }}
         run: |
-          tar -czf "plugin-${VERSION}.tgz" \
+          tar -czf "/tmp/plugin-${VERSION}.tgz" \
             --exclude=./node_modules --exclude=./.git --exclude=./.github \
             -C . .
+          cp "/tmp/plugin-${VERSION}.tgz" .
           sha256sum "plugin-${VERSION}.tgz" > "plugin-${VERSION}.tgz.sha256"
           echo "SHA256=$(cut -d' ' -f1 "plugin-${VERSION}.tgz.sha256")" >> "$GITHUB_ENV"
 
