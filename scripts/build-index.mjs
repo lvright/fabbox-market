@@ -141,7 +141,7 @@ for (const item of config.plugins) {
     fail(String(error instanceof Error ? error.message : error))
   }
   if (!Array.isArray(releases)) fail(repo + '：无法读取 Release 列表')
-  const versions = []
+  let found = 0
   for (const release of releases) {
     if (!release || release.draft === true || (!includePrerelease && release.prerelease === true)) continue
     const assets = Array.isArray(release.assets) ? release.assets : []
@@ -154,22 +154,22 @@ for (const item of config.plugins) {
       fail(repo + '@' + (release.tag_name || '?') + '：' + String(error instanceof Error ? error.message : error))
     }
     if (expectedId && entry.id !== expectedId) fail(repo + '：market-entry.json 的 id 为 ' + entry.id + '，配置要求 ' + expectedId)
-    const tagVersion = String(release.tag_name || '').replace(/^v/, '')
+    const tagVersion = String(release.tag_name || '').match(/-v(.+)$/)?.[1] ?? String(release.tag_name || '').replace(/^v/, '')
     if (tagVersion && tagVersion !== entry.version) {
       console.warn('build-index: ' + repo + ' 的 tag ' + release.tag_name + ' 与版本 ' + entry.version + ' 不一致')
     }
-    versions.push(entry)
+    const group = byId.get(entry.id)
+    if (group && group.repo !== repo) fail('插件 id 重复：' + entry.id + '（' + group.repo + ' 与 ' + repo + '）')
+    if (group) group.versions.push(entry)
+    else byId.set(entry.id, { repo, versions: [entry] })
+    found += 1
   }
-  if (!versions.length) {
-    console.warn('build-index: ' + repo + ' 没有可用的 market-entry.json Release，已跳过')
-    continue
-  }
-  versions.sort((a, b) => compareVersions(b.version, a.version))
-  const latest = versions[0]
-  const existing = byId.get(latest.id)
-  if (existing) fail('插件 id 重复：' + latest.id + '（' + existing.repo + ' 与 ' + repo + '）')
-  byId.set(latest.id, { repo, versions })
-  console.log('  ok   ' + latest.id + '：' + versions.map((version) => version.version).join(', '))
+  if (!found) console.warn('build-index: ' + repo + ' 没有可用的 market-entry.json Release，已跳过')
+}
+
+for (const [id, group] of byId) {
+  group.versions.sort((a, b) => compareVersions(b.version, a.version))
+  console.log('  ok   ' + id + '：' + group.versions.map((version) => version.version).join(', '))
 }
 
 const plugins = Array.from(byId.entries()).map(([id, { versions }]) => {
